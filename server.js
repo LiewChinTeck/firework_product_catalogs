@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// const PUBLIC_URL = ("http://localhost:3000").replace(/\/+$/, "");
 const PUBLIC_URL = (process.env.PUBLIC_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 app.use(express.json());

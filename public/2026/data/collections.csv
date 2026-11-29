@@ -1,4 +1,4 @@
-id,name,slug,sort_order,image_path,description
-SC01,New Year Edition,,,collections/SC01/cover.jpg,
-SC02,Christmas,,,collections/SC02/cover.jpg,
-SC03,Halloween,,,collections/SC03/cover.jpg,
+﻿id,name,slug,sort_order,image_path,description
+COL01,4-Inch Showcase,4-inch-showcase,1,,
+COL02,New,new,2,,
+COL03,Old,old,3,,

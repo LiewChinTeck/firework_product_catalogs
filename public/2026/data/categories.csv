@@ -1,3 +1,5 @@
 id,name,slug,sort_order
-C01,Uncategorized,,2
-C02,New,,1
+C01,Uncategorized,,4
+C02,New,,2
+C03,Old,,3
+C04,Fireworks,,1

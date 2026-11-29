@@ -1,0 +1,19 @@
+/* Shared colours, typography and browser defaults */
+:root {
+    --background: #100a1b;
+    --surface: #21152d;
+    --surface-light: #2c1d39;
+    --gold: #f4c96b;
+    --gold-light: #ffe5a1;
+    --text: #fff8ed;
+    --muted: #ad9db8;
+    --border: rgba(244,201,107,.2);
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--background); scroll-behavior: smooth; }
+body { position: relative; margin: 0; min-height: 100vh; color: var(--text); font-family: Arial, Helvetica, sans-serif; background: transparent; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
