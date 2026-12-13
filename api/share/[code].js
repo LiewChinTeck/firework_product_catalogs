@@ -196,7 +196,7 @@ content="${escapeHTML(description)}">
 content="${escapeHTML(image)}">
 <!-- REDIRECT AFTER PREVIEW METADATA IS AVAILABLE -->
 <meta http-equiv="refresh"
-content="3;url=${escapeHTML(target)}">
+content="1;url=${escapeHTML(target)}">
 </head>
 <body>
 <p>

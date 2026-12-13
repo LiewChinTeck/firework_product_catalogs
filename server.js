@@ -7,10 +7,12 @@ import { fileURLToPath } from "url";
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // const PUBLIC_URL = ("http://localhost:3000").replace(/\/+$/, "");
-const PUBLIC_URL = (process.env.PUBLIC_URL || "http://localhost:3000").replace(/\/+$/, "");
+const PUBLIC_URL = ("https://unfaintly-thiolacetic-melisa.ngrok-free.dev").replace(/\/+$/, "");
+// const PUBLIC_URL = (process.env.PUBLIC_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 app.use(express.json());
-app.use(express.static(__dirname));
+// app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "public")));
 
 function parseCSV(text) {
   const rows = [];
@@ -75,19 +77,16 @@ function mediaURL(value, folder = "") {
   return `${PUBLIC_URL}/2026/${combined.replace(/^2026\/+/, "")}`;
 }
 
-app.get("/share/:code", (req, res) => {
-  const csvPath = path.join(__dirname, "2026", "products.csv");
+app.get("/share/:id", (req, res) => {
+  const csvPath = 	path.join(__dirname, "public", "2026", "data", "products.csv")
 
   if (!fs.existsSync(csvPath)) {
     return res.status(500).send("Products CSV not found.");
   }
 
   const products = parseCSV(fs.readFileSync(csvPath, "utf8"));
-  const code = decodeURIComponent(req.params.code).trim();
-
-  const product = products.find(p =>
-    String(p.code || "").trim().toLowerCase() === code.toLowerCase()
-  );
+  const id = req.params.id.trim();
+  const product = products.find(p => String(p.id).trim() === id);
 
   if (!product) {
     return res.status(404).send("Product not found.");
@@ -96,7 +95,7 @@ app.get("/share/:code", (req, res) => {
   const title = product.name || product.code || "Product";
   const description = product.description || title;
   const image = mediaURL(product.image, product.folder);
-  const target = `${PUBLIC_URL}/#product-${encodeURIComponent(product.code)}`;
+  const target = `/#product-${encodeURIComponent(id)}`;
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",

@@ -19,6 +19,6 @@ export function getFilteredProducts(products, search, category) {
     const keyword = search.trim().toLowerCase();
     return products.filter(product =>
         (category === "all" || product.categoryIds.includes(category)) &&
-        ["id", "name", "eng_name", "code", "desc"].some(key => String(product[key] || "").toLowerCase().includes(keyword))
-    ).sort((a, b) => Number(b.id) - Number(a.id));
+        ["order", "name", "eng_name", "code", "desc"].some(key => String(product[key] || "").toLowerCase().includes(keyword))
+    );
 }

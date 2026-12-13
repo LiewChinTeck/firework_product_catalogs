@@ -1,7 +1,7 @@
 import { loadCatalogue } from "./data.js";
 import { renderFilters, bindCategoryFilters, getFilteredProducts } from "./filters.js";
 import { bindSearch } from "./search.js";
-import { renderProducts, bindProductCards } from "./cards.js";
+import { createProductCards, renderProducts, bindProductCards } from "./cards.js";
 import { bindVideoViewer } from "./video.js";
 import { shareProduct } from "./share.js";
 import { bindLanterns } from "./lanterns.js";
@@ -21,18 +21,19 @@ function refreshProducts() {
     refreshLanterns();
 }
 
-const findProduct = id => products.find(product => product.id === id);
-bindProductCards(grid, id => {
-    const product = findProduct(id);
+bindProductCards(grid, order => {
+    const product = products.find(item => item.order === order);
     if (product) playVideo(product);
 }, id => {
-    const product = findProduct(id);
+    const product = products.find(item => item.id === id);
     if (product) shareProduct(product);
 });
+
 bindCategoryFilters(filters, category => {
     activeCategory = category;
     refreshProducts();
 });
+
 bindSearch(input, byId("clearSearch"), refreshProducts);
 bindScrollHeader(document.querySelector(".search-section"), document.querySelector(".category-section"));
 
@@ -40,8 +41,18 @@ async function startCatalogue() {
     try {
         const data = await loadCatalogue();
         products = data.products;
+        createProductCards(grid, products);
         renderFilters(filters, data.categories);
         refreshProducts();
+
+        if (location.hash.startsWith("#product-")) {
+            const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (card) requestAnimationFrame(() => {
+                const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                card.focus({ preventScroll: true });
+                card.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "center" });
+            });
+        }
     } catch (error) {
         console.error("Catalogue loading error:", error);
         count.textContent = "Loading error";
