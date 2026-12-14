@@ -73,7 +73,7 @@ function escapeHTML(value) {
 // EXACTLY SAME AS MAIN CATALOGUE SCRIPT
 // ==========================================
 function getProductImage(product) {
-    return `${MEDIA_PATH}fireworks/images/${String(product.id).padStart(3, "0")}_${encodeURIComponent(product.code)}.jpg`;
+    return `${MEDIA_PATH}fireworks/images/${encodeURIComponent(product.code.trim())}.jpg`;
 }
 // ==========================================
 // SHARE API

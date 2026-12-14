@@ -94,7 +94,7 @@ app.get("/share/:id", (req, res) => {
 
   const title = product.name || product.code || "Product";
   const description = product.description || title;
-  const image = mediaURL(product.image, product.folder);
+  const image = `${PUBLIC_URL}/2026/media/fireworks/images/${encodeURIComponent(product.code.trim())}.jpg`;
   const target = `/#product-${encodeURIComponent(id)}`;
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
