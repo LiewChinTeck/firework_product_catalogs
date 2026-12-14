@@ -72,22 +72,8 @@ function escapeHTML(value) {
 // PRODUCT MEDIA PATH
 // EXACTLY SAME AS MAIN CATALOGUE SCRIPT
 // ==========================================
-function getProductFolder(product) {
-    const paddedID = String(product.id).padStart(3, "0");
-    return (
-        MEDIA_PATH +
-        paddedID +
-        "_" +
-        encodeURIComponent(product.code) +
-        "/"
-    );
-}
 function getProductImage(product) {
-    return (
-        getProductFolder(product) +
-        encodeURIComponent(product.name) +
-        ".jpg"
-    );
+    return `${MEDIA_PATH}fireworks/images/${String(product.id).padStart(3, "0")}_${encodeURIComponent(product.code)}.jpg`;
 }
 // ==========================================
 // SHARE API
