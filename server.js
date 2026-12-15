@@ -85,7 +85,8 @@ app.get("/share/:id", (req, res) => {
   }
 
   const products = parseCSV(fs.readFileSync(csvPath, "utf8"));
-  const id = req.params.id.trim();
+  const requestedId = req.params.id.trim();
+  const id = /^\d+$/.test(requestedId) ? `P${requestedId.padStart(3, "0")}` : requestedId;
   const product = products.find(p => String(p.id).trim() === id);
 
   if (!product) {
@@ -115,7 +116,7 @@ app.get("/share/:id", (req, res) => {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHTML(title)}">
 <meta property="og:description" content="${escapeHTML(description)}">
-<meta property="og:url" content="${escapeHTML(`${PUBLIC_URL}/share/${encodeURIComponent(product.code)}`)}">
+<meta property="og:url" content="${escapeHTML(`${PUBLIC_URL}/share/${encodeURIComponent(id)}`)}">
 ${image ? `<meta property="og:image" content="${escapeHTML(image)}">
 <meta property="og:image:secure_url" content="${escapeHTML(image)}">
 <meta name="twitter:card" content="summary_large_image">

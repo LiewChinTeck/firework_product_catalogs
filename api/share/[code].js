@@ -93,7 +93,8 @@ export default function handler(req, res) {
         const products = parseCSV(
             fs.readFileSync(csvPath, "utf8")
         );
-        const id = String(req.query.code || "").trim();
+        const requestedId = String(req.query.code || "").trim();
+        const id = /^\d+$/.test(requestedId) ? `P${requestedId.padStart(3, "0")}` : requestedId;
         // Direct CSV field lookup.
         // No getField().
         const product = products.find(p =>
