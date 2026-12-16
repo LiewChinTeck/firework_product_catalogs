@@ -14,6 +14,16 @@ function showToast(text) {
 
 export async function shareProduct(product) {
     const url = new URL(`/share/${encodeURIComponent(product.id)}`, location.origin).href;
+    if (typeof navigator.share === "function") {
+        try {
+            await navigator.share({ title: product.name, url });
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") return;
+            console.error("Share failed:", error);
+        }
+    }
+
     try {
         await navigator.clipboard.writeText(url);
         showToast("Product copied!");

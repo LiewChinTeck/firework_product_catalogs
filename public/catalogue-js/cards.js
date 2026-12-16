@@ -1,12 +1,12 @@
 import { escapeHTML } from "./html.js";
 import { getProductImage, MEDIA_PATH } from "./media.js";
 
-function productCard(product) {
+function productCard(product, index) {
     const id = escapeHTML(product.id), order = escapeHTML(product.order), name = escapeHTML(product.name);
     return `<button id="product-${id}" class="product-card" type="button" data-product-order="${order}" aria-label="Play ${name}">
         <span class="card-lantern" data-share-product="${id}" title="Share product"><img src="${MEDIA_PATH}lantern.svg" alt=""></span>
         <div class="product-image-wrapper">
-            <span class="product-id">${order}</span>
+            <span class="product-id">${index + 1}</span>
             <img class="product-image" src="${escapeHTML(getProductImage(product))}" alt="${name}" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="image-placeholder">Not Available</div>
